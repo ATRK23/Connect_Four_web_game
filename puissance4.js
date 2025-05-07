@@ -277,6 +277,10 @@ function pauseTimers() {
     clearInterval(intervalId); // stoppe le timer actif
 }
 
+function reprendreTimers(){
+    startTimer(tour);
+}
+
 function updateTimers() {
     timer1.textContent = formatTime(tempsRestant[0]);
     timer2.textContent = formatTime(tempsRestant[1]);
