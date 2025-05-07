@@ -50,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem('modeNuit') === 'actif') {
         toggleModeNuit();
     }
+
+    resetJeu();
 });
 
 
@@ -130,14 +132,16 @@ function createListenersColonnes(){
                         jeuActif = false;
                         setTimeout(() => {
                             alert("la partie est fini gg la team! le gagnant est le joueur " + tour);
-                            resetJeu();
+                            //resetJeu();
+                            pauseTimers();
                         }, 100)
                     }
                     else if (verifin()) {
                         jeuActif = false;
                         setTimeout(() => {
                             alert("la partie s'est finie sur un match nul si vous voulez un gagnat refait une partie");
-                            resetJeu();
+                            //resetJeu();
+                            pauseTimers();
                         }, 100)
 
                     }
@@ -145,6 +149,7 @@ function createListenersColonnes(){
                         tour = tour === 1 ? 2 : 1; //Changer de joueur//
                         p.textContent = "C'est au joueur " + tour + " de jouer !";
                         startTimer(tour);
+                        break;
                     }
 
                     break;
@@ -217,9 +222,7 @@ function resetJeu() {
     jeuActif = true;
     p.textContent = "C'est au joueur " + tour + " de jouer !";
 
-    tempsRestant = [tempsPartie, tempsPartie];
-    updateTimers();
-    clearInterval(intervalId);
+    resetTimers();
 
     // Réinitialise le tableau logique
     for (let i = 0; i < 6; i++) {
@@ -263,6 +266,16 @@ function formatTime(seconds) {
 
 }
 
+
+function resetTimers() {
+    tempsRestant = [tempsPartie, tempsPartie];
+    updateTimers();
+    clearInterval(intervalId);
+}
+
+function pauseTimers() {
+    clearInterval(intervalId); // stoppe le timer actif
+}
 
 function updateTimers() {
     timer1.textContent = formatTime(tempsRestant[0]);
