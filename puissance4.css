@@ -197,3 +197,24 @@ body.nuit .btn-mode-nuit {
 body.nuit #para {
     color: #f0f0f0;
 }
+
+#coin-flip {
+    margin: 20px auto;
+    width: 100px;
+    height: 100px;
+    perspective: 1000px;
+}
+
+.coin {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f1c40f, #e67e22);
+    animation: flip 2s ease-in-out;
+    transform-style: preserve-3d;
+}
+
+@keyframes flip {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(1800deg); } /* 5 tours */
+}

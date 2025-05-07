@@ -220,7 +220,8 @@ function endGame(joueur) {
 function resetJeu() {
     tour = 1;
     jeuActif = true;
-    p.textContent = "C'est au joueur " + tour + " de jouer !";
+    p.textContent = "Lancement du pile ou face...";
+    lancerPileOuFaceEtChoisirJoueur();
 
     resetTimers();
 
@@ -246,6 +247,23 @@ function resetJeu() {
 }
 
 
+function lancerPileOuFaceEtChoisirJoueur() {
+    const coinFlip = document.getElementById("coin-flip");
+    const coin = document.getElementById("coin");
+
+    coinFlip.style.display = "block";
+    coin.classList.remove("coin");
+    void coin.offsetWidth;
+    coin.classList.add("coin");
+
+    setTimeout(() => {
+        // Choisir aléatoirement le joueur
+        tour = Math.random() < 0.5 ? 1 : 2;
+        p.textContent = "Pile ou face → Le joueur " + tour + " commence !";
+        coinFlip.style.display = "none";
+    }, 2000); // temps d'animation
+}
+
 
 function verifin() {
     for (let i = 0; i < 6; i++) {
@@ -257,6 +275,7 @@ function verifin() {
     }
     return true;
 }
+
 
 // Convertit un temps en secondes vers un format " Min:Sec "
 function formatTime(seconds) {
@@ -273,13 +292,16 @@ function resetTimers() {
     clearInterval(intervalId);
 }
 
+
 function pauseTimers() {
     clearInterval(intervalId); // stoppe le timer actif
 }
 
+
 function reprendreTimers(){
     startTimer(tour);
 }
+
 
 function updateTimers() {
     timer1.textContent = formatTime(tempsRestant[0]);
