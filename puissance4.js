@@ -1,6 +1,6 @@
 let tableau = [];
 let grille;
-let tour = 1; //depend du joueur 
+let tour = 1; //depend du joueur (1 ou 2)
 let jeuActif = true;
 let button;
 let para;
@@ -47,6 +47,7 @@ for (let i = 0; i < 6; i++) {
 
     table.appendChild(tr);
 }
+
 // Ajout à la page
 grille = document.getElementById("grille");
 grille.appendChild(table);
@@ -63,8 +64,8 @@ para.appendChild(p);
 timer1 = document.getElementById("timer1");
 timer2 = document.getElementById("timer2");
 
-let timergauche = document.createTextNode("05:00");
-let timerdroite = document.createTextNode("05:00");
+let timergauche = document.createTextNode(formatTime(tempsPartie));
+let timerdroite = document.createTextNode(formatTime(tempsPartie));
 timer1.appendChild(timergauche);
 timer2.appendChild(timerdroite);
 
