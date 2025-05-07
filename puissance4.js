@@ -249,19 +249,14 @@ function resetJeu() {
 
 function lancerPileOuFaceEtChoisirJoueur() {
     const coinFlip = document.getElementById("coin-flip");
-    const coin = document.getElementById("coin");
 
     coinFlip.style.display = "block";
-    coin.classList.remove("coin");
-    void coin.offsetWidth;
-    coin.classList.add("coin");
 
     setTimeout(() => {
-        // Choisir aléatoirement le joueur
         tour = Math.random() < 0.5 ? 1 : 2;
         p.textContent = "Pile ou face → Le joueur " + tour + " commence !" + texteEmojiJoueur();
         coinFlip.style.display = "none";
-    }, 2000); // temps d'animation
+    }, 3000); // durée du GIF
 }
 
 
