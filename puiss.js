@@ -1,0 +1,268 @@
+let tableau = [];
+let grille;
+let tour = 1; //depend du joueur 
+let jeuActif = true;
+let button;
+let para;
+let timer1;
+let timer2;
+let tempsRestant = [300, 300]; // 5 minutes en secondes
+let intervalId = null;
+let modeNuitBtn;
+let modeNuitActive = false;
+
+for (i = 0; i < 6; i++) { //creation de la table de jeu //
+    let ligne = [];
+    for (let j = 0; j < 7; j++) {
+        ligne.push(0);
+    }
+    tableau.push(ligne);
+}
+
+// Création de la table HTML
+let table = document.createElement("table");
+table.style.borderCollapse = "collapse";
+table.style.border = "2px solid black";
+
+for (let i = 0; i < 6; i++) {
+    let tr = document.createElement("tr");
+
+    for (let j = 0; j < 7; j++) {
+        let td = document.createElement("td");
+        td.style.border = "1px solid black";
+        td.style.width = "40px";
+        td.style.height = "40px";
+        td.style.textAlign = "center";
+        td.style.fontSize = "20px";
+        td.style.cursor = "pointer";
+        var bb = document.createTextNode("");
+        td.appendChild(bb);
+
+        td.dataset.lig = i; // permet de nous indiquer qu'elle est cette balise dans les ligne du tableaux 
+        td.dataset.col = j; // permet de nous indiquer qu'elle est cette balise dans les colonnes du tableaux 
+
+        tr.appendChild(td);
+    }
+
+    table.appendChild(tr);
+}
+// Ajout à la page
+grille = document.getElementById("grille");
+grille.appendChild(table);
+button = document.getElementById("cliquer");
+modeNuitBtn = document.getElementById("modeNuit");
+para = document.getElementById("para");
+let p = document.createElement("p");
+//p.textContent = "C'est au joueur " + tour + " de jouer";//
+let a = document.createTextNode("c'est au joueur " + tour + " de jouer");
+p.appendChild(a);
+para.appendChild(p);
+
+//creation des timers de 5 min;
+timer1 = document.getElementById("timer1");
+timer2 = document.getElementById("timer2");
+
+let bbb = document.createTextNode("05:00");
+let c = document.createTextNode("05:00");
+timer1.appendChild(bbb);
+timer2.appendChild(c);
+
+
+
+
+
+// Ajout des écouteurs de clic sur chaque colonne
+let cellules = table.querySelectorAll("td");
+
+cellules.forEach(cellule => {
+    cellule.addEventListener("click", () => {
+        if (!jeuActif)
+            return;
+
+        let col = parseInt(cellule.dataset.col); //permet de savoir dans qu'elle colonne il a cliquer
+
+        // On part du bas vers le haut
+        for (let lig = 5; lig >= 0; lig--) {
+            if (tableau[lig][col] === 0) {
+                tableau[lig][col] = tour;
+
+
+                let cell = table.rows[lig].cells[col]; //table.rows permet de recuperer les ligne elle me donne la cellule 
+                cell.textContent = tour;
+                cell.dataset.player = tour;
+                if (endGame(tour)) {
+                    jeuActif = false;
+                    setTimeout(() => {
+                        alert("la partie est fini gg la team! le gagnant est le joueur " + tour);
+                        resetJeu();
+                    }, 100)
+                }
+                else if (verifin()) {
+                    jeuActif = false;
+                    setTimeout(() => {
+                        alert("la partie s'est finie sur un match nul si vous voulez un gagnat refait une partie");
+                        resetJeu();
+                    }, 100)
+
+                }
+                else {
+                    tour = tour === 1 ? 2 : 1; //Changer de joueur//
+                    p.textContent = "c'est au joueur " + tour + " de jouer";
+                    startTimer(tour);
+                }
+
+                break;
+            }
+        }
+    });
+});
+function endGame(joueur) { //fin du jeu
+
+    // Vérifie les ligne
+    for (let i = 0; i < 6; i++) {
+        for (let j = 0; j < 4; j++) {
+            if (tableau[i][j] === joueur &&
+                tableau[i][j + 1] === joueur &&
+                tableau[i][j + 2] === joueur &&
+                tableau[i][j + 3] === joueur) {
+                return true;
+            }
+        }
+    }
+
+    // Vérifie les colones
+    for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 7; j++) {
+            if (tableau[i][j] === joueur &&
+                tableau[i + 1][j] === joueur &&
+                tableau[i + 2][j] === joueur &&
+                tableau[i + 3][j] === joueur) {
+                return true;
+            }
+        }
+    }
+
+    // Vérifie diagonale descendante 
+    for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 4; j++) {
+            if (tableau[i][j] === joueur &&
+                tableau[i + 1][j + 1] === joueur &&
+                tableau[i + 2][j + 2] === joueur &&
+                tableau[i + 3][j + 3] === joueur) {
+                return true;
+            }
+        }
+    }
+
+    // Vérifie diagonale montante
+    for (let i = 3; i < 6; i++) {
+        for (let j = 0; j < 4; j++) {
+            if (tableau[i][j] === joueur &&
+                tableau[i - 1][j + 1] === joueur &&
+                tableau[i - 2][j + 2] === joueur &&
+                tableau[i - 3][j + 3] === joueur) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+function resetJeu() {
+    tour = 1;
+    jeuActif = true;
+    p.textContent = "c'est au joueur " + tour + " de jouer";
+
+    tempsRestant = [300, 300];
+    updateTimers();
+    clearInterval(intervalId);
+
+    // Réinitialise le tableau logique
+    for (let i = 0; i < 6; i++) {
+        for (let j = 0; j < 7; j++) {
+            tableau[i][j] = 0;
+        }
+    }
+
+    // Vide les cellules HTML
+    const cells = table.querySelectorAll("td");
+    cells.forEach(cell => {
+        cell.textContent = "";
+        cell.removeAttribute("data-player");
+        //cell.classList.remove("falling");//
+
+        // Réinitialise le style directement si nécessaire//
+        cell.style.backgroundColor = "";
+    });
+
+    console.log("Nouvelle partie !");
+}
+button.addEventListener("click", resetJeu)
+function verifin() {
+    for (let i = 0; i < 6; i++) {
+        for (let j = 0; j < 7; j++) {
+            if (tableau[i][j] === 0) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+function formatTime(seconds) {
+    const min = Math.floor(seconds / 60);
+    const sec = seconds % 60;
+    return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+
+}
+function updateTimers() {
+    timer1.textContent = formatTime(tempsRestant[0]);
+    timer2.textContent = formatTime(tempsRestant[1]);
+}
+function startTimer(joueur) {
+    clearInterval(intervalId); // Arrête l'ancien timer
+
+    intervalId = setInterval(() => {
+        tempsRestant[joueur - 1]--;
+        updateTimers();
+
+        if (tempsRestant[joueur - 1] <= 0) {
+            clearInterval(intervalId);
+            jeuActif = false;
+            alert("Temps écoulé ! Joueur " + joueur + " a perdu !");
+            resetJeu();
+        }
+    }, 1000);
+}
+/*nocturne.addEventListener("click", function () {
+    modeNuitActive = !modeNuitActive;
+
+    if (modeNuitActive) {
+        document.body.classList.add("nuit");
+        modeNuitBtn.textContent = "Mode Jour";
+    } else {
+        document.body.classList.remove("nuit");
+        modeNuitBtn.textContent = "Mode Nuit";
+    }
+});*/
+function toggleModeNuit() {
+    modeNuitActive = !modeNuitActive;
+
+    if (modeNuitActive) {
+        document.body.classList.add("nuit");
+        modeNuitBtn.textContent = "☀ ";
+        localStorage.setItem('modeNuit', 'actif');
+    } else {
+        document.body.classList.remove("nuit");
+        modeNuitBtn.textContent = "🌙";
+        localStorage.setItem('modeNuit', 'inactif');
+    }
+}
+
+modeNuitBtn.addEventListener("click", toggleModeNuit);
+
+// Charger le mode au démarrage
+if (localStorage.getItem('modeNuit') === 'actif') {
+    toggleModeNuit();
+}
+
+
