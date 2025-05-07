@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     para = document.getElementById("para");
     p = document.createElement("p");
     //p.textContent = "C'est au joueur " + tour + " de jouer";//
-    a = document.createTextNode("C'est au joueur " + tour + " de jouer !");
+    a = document.createTextNode("C'est au joueur " + tour + " de jouer !" + texteEmojiJoueur());
     p.appendChild(a);
     para.appendChild(p);
 
@@ -147,7 +147,7 @@ function createListenersColonnes(){
                     }
                     else {
                         tour = tour === 1 ? 2 : 1; //Changer de joueur//
-                        p.textContent = "C'est au joueur " + tour + " de jouer !";
+                        p.textContent = "C'est au joueur " + tour + " de jouer !"+ texteEmojiJoueur();
                         startTimer(tour);
                         break;
                     }
@@ -259,11 +259,18 @@ function lancerPileOuFaceEtChoisirJoueur() {
     setTimeout(() => {
         // Choisir aléatoirement le joueur
         tour = Math.random() < 0.5 ? 1 : 2;
-        p.textContent = "Pile ou face → Le joueur " + tour + " commence !";
+        p.textContent = "Pile ou face → Le joueur " + tour + " commence !" + texteEmojiJoueur();
         coinFlip.style.display = "none";
     }, 2000); // temps d'animation
 }
 
+
+function texteEmojiJoueur(){
+    if (tour === 1){
+        return "🔴";
+    }
+    return "🟡";
+}
 
 function verifin() {
     for (let i = 0; i < 6; i++) {
