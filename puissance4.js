@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     para = document.getElementById("para");
     p = document.createElement("p");
     //p.textContent = "C'est au joueur " + tour + " de jouer";//
-    a = document.createTextNode("C'est au joueur " + tour + " de jouer !" + texteEmojiJoueur());
+    a = document.createTextNode(texteEmojiJoueur() + "C'est au joueur " + tour + " de jouer !" + texteEmojiJoueur());
     p.appendChild(a);
     para.appendChild(p);
 
@@ -147,7 +147,7 @@ function createListenersColonnes(){
                     }
                     else {
                         tour = tour === 1 ? 2 : 1; //Changer de joueur//
-                        p.textContent = "C'est au joueur " + tour + " de jouer !"+ texteEmojiJoueur();
+                        p.textContent = texteEmojiJoueur() + "C'est au joueur " + tour + " de jouer !"+ texteEmojiJoueur();
                         startTimer(tour);
                         break;
                     }
@@ -220,7 +220,7 @@ function endGame(joueur) {
 function resetJeu() {
     tour = 1;
     jeuActif = true;
-    p.textContent = "Lancement du pile ou face...";
+    p.textContent = "";
     lancerPileOuFaceEtChoisirJoueur();
 
     resetTimers();
@@ -254,7 +254,7 @@ function lancerPileOuFaceEtChoisirJoueur() {
 
     setTimeout(() => {
         tour = Math.random() < 0.5 ? 1 : 2;
-        p.textContent = "Pile ou face → Le joueur " + tour + " commence !" + texteEmojiJoueur();
+        p.textContent = texteEmojiJoueur() + "Pile ou face → Le joueur " + tour + " commence !" + texteEmojiJoueur();
         coinFlip.style.display = "none";
     }, 3000); // durée du GIF
 }
