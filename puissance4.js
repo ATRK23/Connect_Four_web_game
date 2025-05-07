@@ -131,7 +131,7 @@ function createListenersColonnes(){
                     if (endGame(tour)) {
                         jeuActif = false;
                         setTimeout(() => {
-                            alert("la partie est fini gg la team! le gagnant est le joueur " + tour);
+                            afficherMessageFin("🎉 Le joueur " + tour + " a gagné !", tour);
                             //resetJeu();
                             pauseTimers();
                         }, 100)
@@ -139,7 +139,7 @@ function createListenersColonnes(){
                     else if (verifin()) {
                         jeuActif = false;
                         setTimeout(() => {
-                            alert("la partie s'est finie sur un match nul si vous voulez un gagnat refait une partie");
+                            afficherMessageFin("🤝 Match nul !", 0);
                             //resetJeu();
                             pauseTimers();
                         }, 100)
@@ -242,6 +242,9 @@ function resetJeu() {
         // Réinitialise le style directement si nécessaire
         cell.style.backgroundColor = "";
     });
+
+    const messageFin = document.getElementById("message-fin");
+    messageFin.style.display = "none";
 
     console.log("Nouvelle partie !");
 }
@@ -353,6 +356,15 @@ function toggleModeNuit() {
         modeNuitBtn.textContent = "🌙";
         localStorage.setItem('modeNuit', 'inactif');
     }
+}
+
+
+function afficherMessageFin(texte, joueur) {
+    p.textContent = "";
+    const messageFin = document.getElementById("message-fin");
+    messageFin.style.display = "block";
+    messageFin.textContent = texte;
+    messageFin.style.color = joueur === 1 ? "#e74c3c" : (joueur === 2 ? "#f1c40f" : "#333");
 }
 
 
