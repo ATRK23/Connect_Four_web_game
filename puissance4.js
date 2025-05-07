@@ -62,10 +62,10 @@ para.appendChild(p);
 timer1 = document.getElementById("timer1");
 timer2 = document.getElementById("timer2");
 
-let bbb = document.createTextNode("05:00");
-let c = document.createTextNode("05:00");
-timer1.appendChild(bbb);
-timer2.appendChild(c);
+let timergauche = document.createTextNode("05:00");
+let timerdroite = document.createTextNode("05:00");
+timer1.appendChild(timergauche);
+timer2.appendChild(timerdroite);
 
 
 
@@ -116,6 +116,8 @@ cellules.forEach(cellule => {
         }
     });
 });
+
+
 function endGame(joueur) { //fin du jeu
 
     // Vérifie les ligne
@@ -168,6 +170,8 @@ function endGame(joueur) { //fin du jeu
 
     return false;
 }
+
+
 function resetJeu() {
     tour = 1;
     jeuActif = true;
@@ -197,6 +201,8 @@ function resetJeu() {
 
     console.log("Nouvelle partie !");
 }
+
+
 button.addEventListener("click", resetJeu)
 function verifin() {
     for (let i = 0; i < 6; i++) {
@@ -208,16 +214,22 @@ function verifin() {
     }
     return true;
 }
+
+
 function formatTime(seconds) {
     const min = Math.floor(seconds / 60);
     const sec = seconds % 60;
     return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
 
 }
+
+
 function updateTimers() {
     timer1.textContent = formatTime(tempsRestant[0]);
     timer2.textContent = formatTime(tempsRestant[1]);
 }
+
+
 function startTimer(joueur) {
     clearInterval(intervalId); // Arrête l'ancien timer
 
@@ -233,6 +245,8 @@ function startTimer(joueur) {
         }
     }, 1000);
 }
+
+
 /*nocturne.addEventListener("click", function () {
     modeNuitActive = !modeNuitActive;
 
@@ -244,6 +258,8 @@ function startTimer(joueur) {
         modeNuitBtn.textContent = "Mode Nuit";
     }
 });*/
+
+
 function toggleModeNuit() {
     modeNuitActive = !modeNuitActive;
 
