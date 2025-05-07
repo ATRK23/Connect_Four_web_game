@@ -1,18 +1,25 @@
 let tableau = [];
 let grille;
+
 let tour = 1; //depend du joueur (1 ou 2)
+
 let jeuActif = true;
+
 let button;
 let para;
+
 let timer1;
 let timer2;
 let tempsPartie = 300; // 5 minutes en secondes
 let tempsRestant = [tempsPartie, tempsPartie];
+
 let intervalId = null;
+
 let modeNuitBtn;
 let modeNuitActive = false;
 
-for (i = 0; i < 6; i++) { //creation de la table de jeu //
+// Création de la table de jeu
+for (i = 0; i < 6; i++) { 
     let ligne = [];
     for (let j = 0; j < 7; j++) {
         ligne.push(0);
@@ -56,14 +63,13 @@ modeNuitBtn = document.getElementById("modeNuit");
 para = document.getElementById("para");
 let p = document.createElement("p");
 //p.textContent = "C'est au joueur " + tour + " de jouer";//
-let a = document.createTextNode("c'est au joueur " + tour + " de jouer");
+let a = document.createTextNode("C'est au joueur " + tour + " de jouer !");
 p.appendChild(a);
 para.appendChild(p);
 
-//creation des timers de 5 min;
+// Création des timers de jeu;
 timer1 = document.getElementById("timer1");
 timer2 = document.getElementById("timer2");
-
 let timergauche = document.createTextNode(formatTime(tempsPartie));
 let timerdroite = document.createTextNode(formatTime(tempsPartie));
 timer1.appendChild(timergauche);
@@ -71,11 +77,8 @@ timer2.appendChild(timerdroite);
 
 
 
-
-
-// Ajout des écouteurs de clic sur chaque colonne
+// Ajout des listeners de clic sur chaque colonne
 let cellules = table.querySelectorAll("td");
-
 cellules.forEach(cellule => {
     cellule.addEventListener("click", () => {
         if (!jeuActif)
@@ -109,7 +112,7 @@ cellules.forEach(cellule => {
                 }
                 else {
                     tour = tour === 1 ? 2 : 1; //Changer de joueur//
-                    p.textContent = "c'est au joueur " + tour + " de jouer";
+                    p.textContent = "C'est au joueur " + tour + " de jouer !";
                     startTimer(tour);
                 }
 
@@ -120,7 +123,8 @@ cellules.forEach(cellule => {
 });
 
 
-function endGame(joueur) { //fin du jeu
+// Vérifie si un le joueur spécifié a gagné
+function endGame(joueur) {
 
     // Vérifie les ligne
     for (let i = 0; i < 6; i++) {
@@ -173,11 +177,11 @@ function endGame(joueur) { //fin du jeu
     return false;
 }
 
-
+// Remise à zéro complète du jeu
 function resetJeu() {
     tour = 1;
     jeuActif = true;
-    p.textContent = "c'est au joueur " + tour + " de jouer";
+    p.textContent = "C'est au joueur " + tour + " de jouer !";
 
     tempsRestant = [tempsPartie, tempsPartie];
     updateTimers();
@@ -195,9 +199,9 @@ function resetJeu() {
     cells.forEach(cell => {
         cell.textContent = "";
         cell.removeAttribute("data-player");
-        //cell.classList.remove("falling");//
+        //cell.classList.remove("falling");
 
-        // Réinitialise le style directement si nécessaire//
+        // Réinitialise le style directement si nécessaire
         cell.style.backgroundColor = "";
     });
 
@@ -217,7 +221,7 @@ function verifin() {
     return true;
 }
 
-
+// Convertit un temps en secondes vers un format " Min:Sec "
 function formatTime(seconds) {
     const min = Math.floor(seconds / 60);
     const sec = seconds % 60;
