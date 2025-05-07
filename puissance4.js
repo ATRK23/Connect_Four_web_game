@@ -22,7 +22,7 @@ let modeNuitActive = false;
 let p;
 let a;
 
-
+// Initialisation de tout le jeu quand le DOM est chargé
 document.addEventListener("DOMContentLoaded", () => {
     createTable();
     createHTMLTable();
