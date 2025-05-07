@@ -6,7 +6,8 @@ let button;
 let para;
 let timer1;
 let timer2;
-let tempsRestant = [300, 300]; // 5 minutes en secondes
+let tempsPartie = 300; // 5 minutes en secondes
+let tempsRestant = [tempsPartie, tempsPartie];
 let intervalId = null;
 let modeNuitBtn;
 let modeNuitActive = false;
@@ -177,7 +178,7 @@ function resetJeu() {
     jeuActif = true;
     p.textContent = "c'est au joueur " + tour + " de jouer";
 
-    tempsRestant = [300, 300];
+    tempsRestant = [tempsPartie, tempsPartie];
     updateTimers();
     clearInterval(intervalId);
 
