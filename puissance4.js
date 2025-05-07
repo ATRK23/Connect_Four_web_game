@@ -25,6 +25,8 @@ let a;
 let win_rouge = 0;
 let win_jaune = 0;
 
+let pseudos = ["Joueur 1", "Joueur 2"];
+
 // Initialisation de tout le jeu quand le DOM est chargé
 document.addEventListener("DOMContentLoaded", () => {
     createTable();
@@ -38,9 +40,19 @@ document.addEventListener("DOMContentLoaded", () => {
     para = document.getElementById("para");
     p = document.createElement("p");
     //p.textContent = "C'est au joueur " + tour + " de jouer";//
-    a = document.createTextNode(texteEmojiJoueur() + "C'est au joueur " + tour + " de jouer !" + texteEmojiJoueur());
+    a = document.createTextNode(texteEmojiJoueur() + "C'est à " + pseudos[tour - 1] + " de jouer !" + texteEmojiJoueur());
     p.appendChild(a);
     para.appendChild(p);
+
+    document.getElementById("validerPseudos").addEventListener("click", () => {
+        const input1 = document.getElementById("pseudo1").value.trim();
+        const input2 = document.getElementById("pseudo2").value.trim();
+    
+        if (input1) pseudos[0] = input1;
+        if (input2) pseudos[1] = input2;
+    
+        p.textContent = texteEmojiJoueur() + "C'est à " + pseudos[tour - 1] + " de jouer !" + texteEmojiJoueur();
+    });
 
     createTimers();
     createListenersColonnes();
@@ -134,7 +146,7 @@ function createListenersColonnes(){
                     if (endGame(tour)) {
                         jeuActif = false;
                         setTimeout(() => {
-                            afficherMessageFin("🎉 Le joueur " + tour + " a gagné !", tour);
+                            afficherMessageFin("🎉 " + pseudos[tour-1] + " a gagné !", tour);
                             incrementerVictoire(tour);
                             //resetJeu();
                             pauseTimers();
@@ -151,7 +163,7 @@ function createListenersColonnes(){
                     }
                     else {
                         tour = tour === 1 ? 2 : 1; //Changer de joueur//
-                        p.textContent = texteEmojiJoueur() + "C'est au joueur " + tour + " de jouer !"+ texteEmojiJoueur();
+                        p.textContent = texteEmojiJoueur() + "C'est à " + pseudos[tour - 1] + " de jouer !" + texteEmojiJoueur();
                         startTimer(tour);
                         break;
                     }
@@ -261,7 +273,7 @@ function lancerPileOuFaceEtChoisirJoueur() {
 
     setTimeout(() => {
         tour = Math.random() < 0.5 ? 1 : 2;
-        p.textContent = texteEmojiJoueur() + "Pile ou face → Le joueur " + tour + " commence !" + texteEmojiJoueur();
+        p.textContent = texteEmojiJoueur() + "Pile ou face → " + pseudos[tour - 1] + " commence !" + texteEmojiJoueur();
         coinFlip.style.display = "none";
     }, 3000); // durée du GIF
 }
@@ -328,7 +340,7 @@ function startTimer(joueur) {
         if (tempsRestant[joueur - 1] <= 0) {
             clearInterval(intervalId);
             jeuActif = false;
-            alert("Temps écoulé ! Joueur " + joueur + " a perdu !");
+            afficherMessageFin("⏰ Temps écoulé ! " + pseudos[joueur - 1] + " a perdu !", tour);
             resetJeu();
         }
     }, 1000);
@@ -353,7 +365,7 @@ function toggleModeNuit() {
 
     if (modeNuitActive) {
         document.body.classList.add("nuit");
-        modeNuitBtn.textContent = "☀ ";
+        modeNuitBtn.textContent = "☀️";
         localStorage.setItem('modeNuit', 'actif');
     } else {
         document.body.classList.remove("nuit");
