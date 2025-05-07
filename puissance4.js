@@ -22,6 +22,9 @@ let modeNuitActive = false;
 let p;
 let a;
 
+let win_rouge = 0;
+let win_jaune = 0;
+
 // Initialisation de tout le jeu quand le DOM est chargé
 document.addEventListener("DOMContentLoaded", () => {
     createTable();
@@ -132,6 +135,7 @@ function createListenersColonnes(){
                         jeuActif = false;
                         setTimeout(() => {
                             afficherMessageFin("🎉 Le joueur " + tour + " a gagné !", tour);
+                            incrementerVictoire(tour);
                             //resetJeu();
                             pauseTimers();
                         }, 100)
@@ -367,5 +371,11 @@ function afficherMessageFin(texte, joueur) {
     messageFin.style.color = joueur === 1 ? "#e74c3c" : (joueur === 2 ? "#f1c40f" : "#333");
 }
 
-
+function incrementerVictoire(joueur){
+    if (joueur === 1) {
+        win_rouge++;
+    } else if (joueur === 2) {
+        win_jaune++;
+    }
+}
 
