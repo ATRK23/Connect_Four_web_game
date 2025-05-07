@@ -1,5 +1,6 @@
 let tableau = [];
 let grille;
+let table;
 
 let tour = 1; //depend du joueur (1 ou 2)
 
@@ -18,109 +19,141 @@ let intervalId = null;
 let modeNuitBtn;
 let modeNuitActive = false;
 
-// Création de la table de jeu
-for (i = 0; i < 6; i++) { 
-    let ligne = [];
-    for (let j = 0; j < 7; j++) {
-        ligne.push(0);
+let p;
+let a;
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    createTable();
+    createHTMLTable();
+
+    // Ajout à la page
+    grille = document.getElementById("grille");
+    grille.appendChild(table);
+    button = document.getElementById("cliquer");
+    modeNuitBtn = document.getElementById("modeNuit");
+    para = document.getElementById("para");
+    p = document.createElement("p");
+    //p.textContent = "C'est au joueur " + tour + " de jouer";//
+    a = document.createTextNode("C'est au joueur " + tour + " de jouer !");
+    p.appendChild(a);
+    para.appendChild(p);
+
+    createTimers();
+    createListenersColonnes();
+
+    button.addEventListener("click", resetJeu);
+
+    modeNuitBtn.addEventListener("click", toggleModeNuit);
+
+    // Charger le mode au démarrage
+    if (localStorage.getItem('modeNuit') === 'actif') {
+        toggleModeNuit();
     }
-    tableau.push(ligne);
-}
-
-// Création de la table HTML
-let table = document.createElement("table");
-table.style.borderCollapse = "collapse";
-table.style.border = "2px solid black";
-
-for (let i = 0; i < 6; i++) {
-    let tr = document.createElement("tr");
-
-    for (let j = 0; j < 7; j++) {
-        let td = document.createElement("td");
-        td.style.border = "1px solid black";
-        td.style.width = "40px";
-        td.style.height = "40px";
-        td.style.textAlign = "center";
-        td.style.fontSize = "20px";
-        td.style.cursor = "pointer";
-        var bb = document.createTextNode("");
-        td.appendChild(bb);
-
-        td.dataset.lig = i; // permet de nous indiquer qu'elle est cette balise dans les ligne du tableaux 
-        td.dataset.col = j; // permet de nous indiquer qu'elle est cette balise dans les colonnes du tableaux 
-
-        tr.appendChild(td);
-    }
-
-    table.appendChild(tr);
-}
-
-// Ajout à la page
-grille = document.getElementById("grille");
-grille.appendChild(table);
-button = document.getElementById("cliquer");
-modeNuitBtn = document.getElementById("modeNuit");
-para = document.getElementById("para");
-let p = document.createElement("p");
-//p.textContent = "C'est au joueur " + tour + " de jouer";//
-let a = document.createTextNode("C'est au joueur " + tour + " de jouer !");
-p.appendChild(a);
-para.appendChild(p);
-
-// Création des timers de jeu;
-timer1 = document.getElementById("timer1");
-timer2 = document.getElementById("timer2");
-let timergauche = document.createTextNode(formatTime(tempsPartie));
-let timerdroite = document.createTextNode(formatTime(tempsPartie));
-timer1.appendChild(timergauche);
-timer2.appendChild(timerdroite);
-
-
-
-// Ajout des listeners de clic sur chaque colonne
-let cellules = table.querySelectorAll("td");
-cellules.forEach(cellule => {
-    cellule.addEventListener("click", () => {
-        if (!jeuActif)
-            return;
-
-        let col = parseInt(cellule.dataset.col); //permet de savoir dans qu'elle colonne il a cliquer
-
-        // On part du bas vers le haut
-        for (let lig = 5; lig >= 0; lig--) {
-            if (tableau[lig][col] === 0) {
-                tableau[lig][col] = tour;
-
-
-                let cell = table.rows[lig].cells[col]; //table.rows permet de recuperer les ligne elle me donne la cellule 
-                cell.textContent = tour;
-                cell.dataset.player = tour;
-                if (endGame(tour)) {
-                    jeuActif = false;
-                    setTimeout(() => {
-                        alert("la partie est fini gg la team! le gagnant est le joueur " + tour);
-                        resetJeu();
-                    }, 100)
-                }
-                else if (verifin()) {
-                    jeuActif = false;
-                    setTimeout(() => {
-                        alert("la partie s'est finie sur un match nul si vous voulez un gagnat refait une partie");
-                        resetJeu();
-                    }, 100)
-
-                }
-                else {
-                    tour = tour === 1 ? 2 : 1; //Changer de joueur//
-                    p.textContent = "C'est au joueur " + tour + " de jouer !";
-                    startTimer(tour);
-                }
-
-                break;
-            }
-        }
-    });
 });
+
+
+function createTable() {
+    // Création de la table de jeu
+    for (i = 0; i < 6; i++) { 
+        let ligne = [];
+        for (let j = 0; j < 7; j++) {
+            ligne.push(0);
+        }
+        tableau.push(ligne);
+    }
+};
+
+
+function createHTMLTable() {
+    // Création de la table HTML
+    table = document.createElement("table");
+    table.style.borderCollapse = "collapse";
+    table.style.border = "2px solid black";
+
+    for (let i = 0; i < 6; i++) {
+        let tr = document.createElement("tr");
+
+        for (let j = 0; j < 7; j++) {
+            let td = document.createElement("td");
+            td.style.border = "1px solid black";
+            td.style.width = "40px";
+            td.style.height = "40px";
+            td.style.textAlign = "center";
+            td.style.fontSize = "20px";
+            td.style.cursor = "pointer";
+            var bb = document.createTextNode("");
+            td.appendChild(bb);
+
+            td.dataset.lig = i; // permet de nous indiquer qu'elle est cette balise dans les ligne du tableaux 
+            td.dataset.col = j; // permet de nous indiquer qu'elle est cette balise dans les colonnes du tableaux 
+
+            tr.appendChild(td);
+        }
+
+        table.appendChild(tr);
+    }
+};
+
+
+function createTimers() {
+    // Création des timers de jeu;
+    timer1 = document.getElementById("timer1");
+    timer2 = document.getElementById("timer2");
+    let timergauche = document.createTextNode(formatTime(tempsPartie));
+    let timerdroite = document.createTextNode(formatTime(tempsPartie));
+    timer1.appendChild(timergauche);
+    timer2.appendChild(timerdroite);
+};
+
+
+function createListenersColonnes(){
+    // Ajout des listeners de clic sur chaque colonne
+    let cellules = table.querySelectorAll("td");
+    cellules.forEach(cellule => {
+        cellule.addEventListener("click", () => {
+            if (!jeuActif)
+                return;
+
+            let col = parseInt(cellule.dataset.col); //permet de savoir dans qu'elle colonne il a cliquer
+
+            // On part du bas vers le haut
+            for (let lig = 5; lig >= 0; lig--) {
+                if (tableau[lig][col] === 0) {
+                    tableau[lig][col] = tour;
+
+
+                    let cell = table.rows[lig].cells[col]; //table.rows permet de recuperer les ligne elle me donne la cellule 
+                    cell.textContent = tour;
+                    cell.dataset.player = tour;
+                    if (endGame(tour)) {
+                        jeuActif = false;
+                        setTimeout(() => {
+                            alert("la partie est fini gg la team! le gagnant est le joueur " + tour);
+                            resetJeu();
+                        }, 100)
+                    }
+                    else if (verifin()) {
+                        jeuActif = false;
+                        setTimeout(() => {
+                            alert("la partie s'est finie sur un match nul si vous voulez un gagnat refait une partie");
+                            resetJeu();
+                        }, 100)
+
+                    }
+                    else {
+                        tour = tour === 1 ? 2 : 1; //Changer de joueur//
+                        p.textContent = "C'est au joueur " + tour + " de jouer !";
+                        startTimer(tour);
+                    }
+
+                    break;
+                }
+            }
+        });
+    });
+};
+
 
 
 // Vérifie si un le joueur spécifié a gagné
@@ -177,6 +210,7 @@ function endGame(joueur) {
     return false;
 }
 
+
 // Remise à zéro complète du jeu
 function resetJeu() {
     tour = 1;
@@ -209,7 +243,7 @@ function resetJeu() {
 }
 
 
-button.addEventListener("click", resetJeu)
+
 function verifin() {
     for (let i = 0; i < 6; i++) {
         for (let j = 0; j < 7; j++) {
@@ -280,11 +314,5 @@ function toggleModeNuit() {
     }
 }
 
-modeNuitBtn.addEventListener("click", toggleModeNuit);
-
-// Charger le mode au démarrage
-if (localStorage.getItem('modeNuit') === 'actif') {
-    toggleModeNuit();
-}
 
 
