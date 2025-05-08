@@ -6,9 +6,6 @@ let tour = 1; //depend du joueur (1 ou 2)
 
 let jeuActif = true;
 
-let button;
-let para;
-
 let timer1;
 let timer2;
 let tempsPartie = 300; // 5 minutes en secondes
@@ -16,7 +13,6 @@ let tempsRestant = [tempsPartie, tempsPartie];
 
 let intervalId = null;
 
-let modeNuitBtn;
 let modeNuitActive = false;
 
 let p;
@@ -35,11 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Ajout à la page
     grille = document.getElementById("grille");
     grille.appendChild(table);
-    button = document.getElementById("cliquer");
-    modeNuitBtn = document.getElementById("modeNuit");
-    para = document.getElementById("para");
+
+    let para = document.getElementById("para");
     p = document.createElement("p");
-    //p.textContent = "C'est au joueur " + tour + " de jouer";//
     a = document.createTextNode(texteEmojiJoueur() + "C'est à " + pseudos[tour - 1] + " de jouer !" + texteEmojiJoueur());
     p.appendChild(a);
     para.appendChild(p);
@@ -57,9 +51,17 @@ document.addEventListener("DOMContentLoaded", () => {
     createTimers();
     createListenersColonnes();
 
+    createScore();
+
+    let button = document.getElementById("cliquer");
     button.addEventListener("click", resetJeu);
 
+    let modeNuitBtn = document.getElementById("modeNuit");
     modeNuitBtn.addEventListener("click", toggleModeNuit);
+
+    let resetScoreBouton = document.getElementById("resetscore");
+    resetScoreBouton.addEventListener("click", resetScore);
+
 
     // Charger le mode au démarrage
     if (localStorage.getItem('modeNuit') === 'actif') {
@@ -121,6 +123,17 @@ function createTimers() {
     let timerdroite = document.createTextNode(formatTime(tempsPartie));
     timer1.appendChild(timergauche);
     timer2.appendChild(timerdroite);
+};
+
+function createScore() {
+    let score_rouge = document.getElementById("score1");
+    let score_jaune = document.getElementById("score2");
+
+    let scoregauche = document.createTextNode(win_rouge);
+    let scoredroite = document.createTextNode(win_jaune);
+
+    score_rouge.append(scoregauche);
+    score_jaune.append(scoredroite);
 };
 
 
@@ -283,13 +296,6 @@ function lancerPileOuFaceEtChoisirJoueur() {
 }
 
 
-function texteEmojiJoueur(){
-    if (tour === 1){
-        return "🔴";
-    }
-    return "🟡";
-}
-
 function verifin() {
     for (let i = 0; i < 6; i++) {
         for (let j = 0; j < 7; j++) {
@@ -310,29 +316,24 @@ function formatTime(seconds) {
 
 }
 
-
 function resetTimers() {
     tempsRestant = [tempsPartie, tempsPartie];
     updateTimers();
     clearInterval(intervalId);
 }
 
-
 function pauseTimers() {
     clearInterval(intervalId); // stoppe le timer actif
 }
-
 
 function reprendreTimers(){
     startTimer(tour);
 }
 
-
 function updateTimers() {
     timer1.textContent = formatTime(tempsRestant[0]);
     timer2.textContent = formatTime(tempsRestant[1]);
 }
-
 
 function startTimer(joueur) {
     clearInterval(intervalId); // Arrête l'ancien timer
@@ -387,13 +388,11 @@ function afficherMessageFin(texte, joueur) {
     messageFin.style.color = joueur === 1 ? "#e74c3c" : (joueur === 2 ? "#f1c40f" : "#333");
 }
 
-
-function incrementerVictoire(joueur){
-    if (joueur === 1) {
-        win_rouge++;
-    } else if (joueur === 2) {
-        win_jaune++;
+function texteEmojiJoueur(){
+    if (tour === 1){
+        return "🔴";
     }
+    return "🟡";
 }
 
 
@@ -411,4 +410,31 @@ function changerCouleurGrille(gagnant) {
 
     let grille = document.getElementById("grille")
     grille.style.backgroundColor = color;
+}
+
+
+function incrementerVictoire(joueur){
+    if (joueur === 1) {
+        win_rouge++;
+    } else if (joueur === 2) {
+        win_jaune++;
+    }
+
+    updateScore();
+}
+
+function resetScore() {
+    win_rouge = 0;
+    win_jaune = 0;
+    updateScore();
+}
+
+function updateScore() {
+
+    let score_rouge = document.getElementById("score1");
+    let score_jaune = document.getElementById("score2");
+
+    score_rouge.textContent = win_rouge;
+    score_jaune.textContent = win_jaune;
+
 }

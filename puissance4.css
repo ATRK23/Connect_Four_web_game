@@ -66,7 +66,7 @@ td:hover {
     transform: scale(1.05);
 }
 
-#timers {
+#timers, #score {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -75,7 +75,7 @@ td:hover {
 }
 
 #timer1,
-#timer2 {
+#timer2, #score1, #score2 {
     font-size: 20px;
     font-weight: bold;
     background-color: #ffffff;
@@ -88,11 +88,11 @@ td:hover {
     text-align: center;
 }
 
-#timer1 {
+#timer1, #score1 {
     color: #e74c3c;
 }
 
-#timer2 {
+#timer2, #score2 {
     color: #f2a90c;
 }
 
@@ -139,7 +139,16 @@ td[data-player] {
     }
 }
 
-#cliquer {
+
+#boutons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#cliquer, #resetscore {
     margin-top: 25px;
     padding: 12px 30px;
     font-size: 16px;
@@ -155,6 +164,10 @@ td[data-player] {
         inset 0 1px 1px rgba(255, 255, 255, 0.2);
     text-transform: uppercase;
     letter-spacing: 1px;
+}
+
+#resetscore {
+    background: linear-gradient(to bottom, #e74c3c, #c0392b);
 }
 
 btn-mode-nuit {
