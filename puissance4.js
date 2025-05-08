@@ -148,6 +148,7 @@ function createListenersColonnes(){
                         setTimeout(() => {
                             afficherMessageFin("🎉 " + pseudos[tour-1] + " a gagné !", tour);
                             incrementerVictoire(tour);
+                            changerCouleurGrille(tour);
                             //resetJeu();
                             pauseTimers();
                         }, 100)
@@ -156,6 +157,7 @@ function createListenersColonnes(){
                         jeuActif = false;
                         setTimeout(() => {
                             afficherMessageFin("🤝 Match nul !", 0);
+                            changerCouleurGrille(0);
                             //resetJeu();
                             pauseTimers();
                         }, 100)
@@ -261,6 +263,8 @@ function resetJeu() {
 
     const messageFin = document.getElementById("message-fin");
     messageFin.style.display = "none";
+
+    changerCouleurGrille(-1);
 
     console.log("Nouvelle partie !");
 }
@@ -383,6 +387,7 @@ function afficherMessageFin(texte, joueur) {
     messageFin.style.color = joueur === 1 ? "#e74c3c" : (joueur === 2 ? "#f1c40f" : "#333");
 }
 
+
 function incrementerVictoire(joueur){
     if (joueur === 1) {
         win_rouge++;
@@ -391,3 +396,19 @@ function incrementerVictoire(joueur){
     }
 }
 
+
+function changerCouleurGrille(gagnant) {
+    let color;
+    if (gagnant === 1) {
+        color = "#e74c3c";
+    } else if (gagnant === 2) {
+        color = "#f1c40f";
+    } else if (gagnant === 0) {
+        color = "gray"; // Match nul
+    } else {
+        color = "#2980b9";
+    }
+
+    let grille = document.getElementById("grille")
+    grille.style.backgroundColor = color;
+}
