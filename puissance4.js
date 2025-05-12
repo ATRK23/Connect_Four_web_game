@@ -114,7 +114,7 @@ function chargerEtat() {
                 majGrille(data.grille);
                 majAffichage(data);
             }
-        });
+        })
 }
 
 function majAffichage(data) {
@@ -138,13 +138,16 @@ function majAffichage(data) {
     if (data.message) {
         msgElem.style.display = "block";
 
-        // Détermine le gagnant pour appliquer la bonne couleur
-        const gagnant =
-            data.message.includes(data.pseudos[0])
-                ? { color: "#e74c3c", nom: data.pseudos[0] }
-                : data.message.includes(data.pseudos[1])
-                ? { color: "#f1c40f", nom: data.pseudos[1] }
-                : null;
+    let gagnant = null;
+    const victoireMatch = data.message.match(/victoire de ([^🎉]+)/);
+    if (victoireMatch) {
+        const nomGagnant = victoireMatch[1].trim();
+        if (nomGagnant === data.pseudos[0]) {
+            gagnant = { color: "#e74c3c", nom: data.pseudos[0] };
+        } else if (nomGagnant === data.pseudos[1]) {
+            gagnant = { color: "#f1c40f", nom: data.pseudos[1] };
+        }
+    }
 
         if (gagnant) {
             msgElem.innerHTML = `🏆 <span style="color: ${gagnant.color}; font-weight: bold;">${gagnant.nom}</span> a gagné ! 🏆`;
