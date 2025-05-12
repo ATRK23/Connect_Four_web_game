@@ -170,7 +170,7 @@ td[data-player] {
     background: linear-gradient(to bottom, #e74c3c, #c0392b);
 }
 
-btn-mode-nuit {
+.btn-mode-nuit {
     position: fixed;
     top: 20px;
     right: 20px;
@@ -197,7 +197,7 @@ body.nuit {
 }
 
 body.nuit #grille {
-    background-color: #1e1e1e;
+    background-color: #343333;
 }
 
 body.nuit table {
@@ -205,9 +205,13 @@ body.nuit table {
 }
 
 body.nuit td {
-    background-color: #2d2d2d !important;
+    background-color: #2d2d2d;
     border-color: #444 !important;
-    color: #f0f0f0 !important;
+    color: #595858 !important;
+}
+
+body.nuit td::after {
+    background-color: #595858;
 }
 
 body.nuit .btn-mode-nuit {
@@ -217,4 +221,73 @@ body.nuit .btn-mode-nuit {
 
 body.nuit #para {
     color: #f0f0f0;
+    background-color: #2d2d2d;
+}
+
+body.nuit #timer1, body.nuit #timer2 {
+    background-color: #2d2d2d;
+}
+
+body.nuit h1 {
+    color: #f0f0f0;
+}
+
+body.nuit #score1, body.nuit #score2 {
+    background-color: #2d2d2d;
+}
+
+
+@keyframes pulsate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.pulsate {
+    animation: pulsate 1s ease-in-out infinite;
+}
+
+/* Message de tour ("para") */
+#para {
+    font-size: 22px;
+    font-weight: bold;
+    background-color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Champs de pseudo */
+#pseudo1, #pseudo2 {
+    font-size: 16px;
+    padding: 10px 16px;
+    border: 2px solid #ccc;
+    border-radius: 25px;
+    outline: none;
+    margin: 5px;
+    min-width: 220px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#pseudo1:focus, #pseudo2:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+/* Style du placeholder (couleur grise douce) */
+#pseudo1::placeholder, #pseudo2::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+#pseudos {
+    display: flex;
+    flex-direction:row;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
 }
