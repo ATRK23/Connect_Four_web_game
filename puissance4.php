@@ -3,17 +3,20 @@ header("Content-Type: application/json");
 
 $fichier = "puissance4.json";
 
+// Lecture de l'état actuel ou initialisation si le fichier n'existe pas
 function lireEtat() {
     global $fichier;
     return file_exists($fichier) ? json_decode(file_get_contents($fichier), true) : initialiserEtat();
 }
 
+// Écriture de l'état dans le fichier JSON
 function ecrireEtat($etat) {
     global $fichier;
     file_put_contents($fichier, json_encode($etat));
     echo json_encode($etat);
 }
 
+// État initial du jeu
 function initialiserEtat() {
     return [
         "grille" => array_fill(0, 6, array_fill(0, 7, 0)),
@@ -29,6 +32,7 @@ function initialiserEtat() {
     ];
 }
 
+// Vérifie si un joueur a gagné
 function verifVictoire($g, $joueur) {
     for ($i = 0; $i < 6; $i++) {
         for ($j = 0; $j < 7; $j++) {
@@ -45,6 +49,7 @@ function verifVictoire($g, $joueur) {
     return false;
 }
 
+// Vérifie si la grille est pleine (match nul)
 function verifMatchNul($g) {
     foreach ($g as $ligne) {
         foreach ($ligne as $cellule) {
@@ -59,7 +64,7 @@ $maintenant = time();
 $tempsEcoule = $maintenant - $etat["dernierUpdate"];
 $action = $_POST["action"] ?? null;
 
-// ⏱️ Décrémentation automatique du timer
+// Écoulement automatique du temps si le jeu est actif et a commencé
 if ($etat["jeuActif"] && $etat["premierCoupFait"]) {
     $joueurActif = $etat["tour"] - 1;
     $etat["timers"][$joueurActif] -= $tempsEcoule;
@@ -78,6 +83,7 @@ if ($etat["jeuActif"] && $etat["premierCoupFait"]) {
     }
 }
 
+// Gestion des actions envoyées via POST
 if ($action === "jouer") {
     $col = intval($_POST["colonne"]);
     if ($etat["jeuActif"]) {
@@ -107,12 +113,8 @@ if ($action === "jouer") {
         }
     }
 } elseif ($action === "init_si_vide") {
-    if (!file_exists($fichier)) {
+    if (!file_exists($fichier) || (empty($etat["pseudos"][0]) && empty($etat["pseudos"][1]))) {
         $etat = initialiserEtat();
-    } else {
-        if (empty($etat["pseudos"][0]) && empty($etat["pseudos"][1])) {
-            $etat = initialiserEtat();
-        }
     }
 } elseif ($action === "reset") {
     $etat["grille"] = array_fill(0, 6, array_fill(0, 7, 0));
@@ -129,7 +131,7 @@ if ($action === "jouer") {
     $etat["pseudos"][1] = $_POST["pseudo2"] ?? $etat["pseudos"][1];
 }
 
-// 🔄 Mise à jour du timestamp après traitement
+// Mise à jour du timestamp
 $etat["dernierUpdate"] = $maintenant;
 $etat["timestamp"] = $maintenant;
 
