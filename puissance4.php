@@ -19,7 +19,7 @@ function initialiserEtat() {
         "grille" => array_fill(0, 6, array_fill(0, 7, 0)),
         "scores" => [0, 0],
         "pseudos" => ["Joueur 1", "Joueur 2"],
-        "timers" => [10, 10],
+        "timers" => [300, 300],
         "timestamp" => time(),
         "tour" => rand(1, 2),
         "jeuActif" => true,
@@ -119,7 +119,7 @@ if ($action === "jouer") {
     $etat["jeuActif"] = true;
     $etat["tour"] = rand(1, 2);
     $etat["message"] = "";
-    $etat["timers"] = [10, 10];
+    $etat["timers"] = [300, 300];
     $etat["premierCoupFait"] = false;
 } elseif ($action === "resetscore") {
     $etat["scores"] = [0, 0];
