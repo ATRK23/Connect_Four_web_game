@@ -52,7 +52,7 @@ table {
 
 /* Cellules */
 td {
-    background-color: white;
+    background-color: rgb(109, 109, 109);
     border-radius: 50%;
     width: 50px;
     height: 50px;
@@ -153,7 +153,7 @@ td[data-player] {
     padding: 12px 30px;
     font-size: 16px;
     font-weight: bold;
-    background: linear-gradient(to bottom, #0044cc, #003399);
+    background: linear-gradient(to bottom,  #f2a90c, #de9800);
     color: white;
     border: none;
     border-radius: 50px;
@@ -167,7 +167,24 @@ td[data-player] {
 }
 
 #resetscore {
-    background: linear-gradient(to bottom, #e74c3c, #c0392b);
+    background: linear-gradient(to bottom, #ff6b6b, #e74c3c);
+}
+
+#validerPseudos {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(to bottom, #00a6ff, #045da7);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .btn-mode-nuit {
@@ -202,6 +219,7 @@ body.nuit #grille {
 
 body.nuit table {
     border-color: #444 !important;
+    background-color: #5092be;
 }
 
 body.nuit td {
@@ -234,6 +252,15 @@ body.nuit h1 {
 
 body.nuit #score1, body.nuit #score2 {
     background-color: #2d2d2d;
+}
+
+body.nuit input {
+    background-color: #2d2d2d;
+}
+
+body.nuit #validerPseudos {
+    background-color: #595858;
+    color: #ecf0f1;
 }
 
 
