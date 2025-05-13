@@ -318,3 +318,19 @@ body.nuit #validerPseudos {
     gap: 10px;
     margin-bottom: 20px;
 }
+
+#audio-chat {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+#audio-chat button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    background: linear-gradient(to bottom, #5a9bd5, #2e73b8);
+    color: white;
+    border: none;
+    cursor: pointer;
+}

@@ -34,6 +34,71 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("resetscore").addEventListener("click", () => envoyerAction("resetscore"));
     document.getElementById("modeNuit").addEventListener("click", toggleModeNuit);
 
+
+    let mediaRecorder, audioChunks = [];
+    const recordBtn = document.getElementById("recordBtn");
+
+    // Identifiant unique pour différencier les clients (stocké localement)
+    const clientId = localStorage.getItem("clientId") || Date.now().toString();
+    localStorage.setItem("clientId", clientId);
+
+    recordBtn.addEventListener("click", async () => {
+        if (!mediaRecorder || mediaRecorder.state === "inactive") {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+
+            audioChunks = [];
+            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(audioChunks, { type: "audio/webm" });
+                const formData = new FormData();
+                formData.append("audio", blob);
+                formData.append("clientId", clientId);
+
+                fetch("upload_audio.php", {
+                    method: "POST",
+                    body: formData
+                });
+
+                recordBtn.textContent = "🎤 Enregistrer";
+            };
+
+            mediaRecorder.start();
+            recordBtn.textContent = "⏹️ Stop";
+        } else {
+            mediaRecorder.stop();
+        }
+    });
+
+    let lastPlayed = "";
+    setInterval(async () => {
+        try {
+            const res = await fetch("uploads/latest.txt", { cache: "no-store" });
+            if (!res.ok) return; // Ne rien faire si 404
+            const data = await res.json();
+
+
+            if (data.file !== lastPlayed && data.clientId !== clientId) {
+                const audio = new Audio(data.file);
+                audio.play().catch(err => {
+                    console.warn("Lecture audio bloquée :", err);
+                });
+                lastPlayed = data.file;
+                audio.onended = () => {
+                    fetch('delete_audio.php', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ file: data.file })
+                    });
+                };
+
+            }
+        } catch (e) {
+            console.error("Erreur récupération audio :", e);
+        }
+    }, 3000);
+
     // Chargement périodique de l'état
     chargerEtat();
     setInterval(chargerEtat, 300);
