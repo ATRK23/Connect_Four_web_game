@@ -246,3 +246,39 @@ function toggleModeNuit() {
     document.getElementById("modeNuit").textContent = modeNuit ? "☀️" : "🌙";
     localStorage.setItem("modeNuit", modeNuit ? "actif" : "inactif");
 }
+// Fonction pour envoyer un message de chat
+document.getElementById("send-chat-message").addEventListener("click", () => {
+    const message = document.getElementById("chat-message").value.trim();
+    if (message !== "") {
+        envoyerMessageChat(message);
+        document.getElementById("chat-message").value = ""; // Réinitialiser l'input
+    }
+});
+
+// Envoie le message au serveur
+function envoyerMessageChat(message) {
+    fetch("chat.php", {
+        method: "POST",
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `action=sendMessage&message=${encodeURIComponent(message)}`
+    });
+}
+
+// Fonction pour récupérer les messages du chat
+function chargerMessagesChat() {
+    fetch("chat.php?action=getMessages")
+        .then(res => res.json())
+        .then(messages => {
+            const chatBox = document.getElementById("chat-box");
+            chatBox.innerHTML = "";
+            messages.forEach(msg => {
+                const msgDiv = document.createElement("div");
+                msgDiv.textContent = `${msg.pseudo}: ${msg.message}`;
+                chatBox.appendChild(msgDiv);
+            });
+            chatBox.scrollTop = chatBox.scrollHeight; // Scroll vers le bas
+        });
+}
+
+// Récupérer les messages toutes les 3 secondes
+setInterval(chargerMessagesChat, 3000);

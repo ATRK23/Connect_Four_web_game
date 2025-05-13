@@ -10,6 +10,35 @@ body {
     padding: 20px;
     box-sizing: border-box;
 }
+#chat-container {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    width: 300px;
+}
+
+#chat-box {
+    height: 200px;
+    overflow-y: scroll;
+    margin-bottom: 10px;
+}
+
+#chat-message {
+    width: 100%;
+    padding: 8px;
+}
+
+#send-chat-message {
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#send-chat-message:hover {
+    background-color: #45a049;
+}
 
 /* Conteneur principal */
 #game-container {

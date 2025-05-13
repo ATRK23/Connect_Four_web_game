@@ -11,7 +11,7 @@
 
 <body>
     <h1>🔴  Bienvenue sur Puissance 4 !  🟡</h1>
-
+    
     <div id="pseudos" style="margin: 20px;">
         <input type="text" id="pseudo1" placeholder="Pseudo Joueur 1 (🔴)" />
         <input type="text" id="pseudo2" placeholder="Pseudo Joueur 2 (🟡)" />
@@ -35,14 +35,22 @@
         <div id="score1"></div>
         <div id="score2"></div>
     </div>
-
+    
     <div id="grille"></div>
 
     <div id="boutons">
         <button id="cliquer" type="submit">Rejouer !</button>
         <button id="resetscore" type="submit">Score à 0</button>
     </div>
+    <div id="chat-container">
+        <div id="chat-box" style="max-height: 200px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px;">
+            <!-- Les messages du chat s'afficheront ici -->
+        </div>
+        <input type="text" id="chat-message" placeholder="Tapez un message..." />
+        <button id="send-chat-message">Envoyer</button>
+    </div>
 
+    <div id="pseudos" style="margin: 20px;">
     <script src="puissance4.js"></script>
 </body>
 </html>
