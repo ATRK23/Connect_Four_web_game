@@ -43,29 +43,39 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("clientId", clientId);
 
     recordBtn.addEventListener("click", async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            alert("L'enregistrement audio n'est pas supporté par votre navigateur.");
+            return;
+        }
+
         if (!mediaRecorder || mediaRecorder.state === "inactive") {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            mediaRecorder = new MediaRecorder(stream);
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
 
-            audioChunks = [];
-            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
 
-            mediaRecorder.onstop = () => {
-                const blob = new Blob(audioChunks, { type: "audio/webm" });
-                const formData = new FormData();
-                formData.append("audio", blob);
-                formData.append("clientId", clientId);
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(audioChunks, { type: "audio/webm" });
+                    const formData = new FormData();
+                    formData.append("audio", blob);
+                    formData.append("clientId", clientId);
 
-                fetch("upload_audio.php", {
-                    method: "POST",
-                    body: formData
-                });
+                    fetch("upload_audio.php", {
+                        method: "POST",
+                        body: formData
+                    });
 
-                recordBtn.textContent = "🎤 Enregistrer";
-            };
+                    recordBtn.textContent = "🎤 Enregistrer";
+                };
 
-            mediaRecorder.start();
-            recordBtn.textContent = "⏹️ Stop";
+                mediaRecorder.start();
+                recordBtn.textContent = "⏹️ Stop";
+            } catch (err) {
+                console.error("Erreur d'accès au micro :", err);
+                alert("Impossible d'accéder au microphone.");
+            }
         } else {
             mediaRecorder.stop();
         }
