@@ -43,13 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("clientId", clientId);
 
     recordBtn.addEventListener("click", async () => {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            alert("L'enregistrement audio n'est pas supporté par votre navigateur.");
-            return;
-        }
-
-        if (!mediaRecorder || mediaRecorder.state === "inactive") {
-            try {
+            if (!mediaRecorder || mediaRecorder.state === "inactive") {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 mediaRecorder = new MediaRecorder(stream);
 
@@ -72,14 +66,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 mediaRecorder.start();
                 recordBtn.textContent = "⏹️ Stop";
-            } catch (err) {
-                console.error("Erreur d'accès au micro :", err);
-                alert("Impossible d'accéder au microphone.");
+            } else {
+                mediaRecorder.stop();
             }
-        } else {
-            mediaRecorder.stop();
-        }
-    });
+        });
 
     let lastPlayed = "";
     setInterval(async () => {
